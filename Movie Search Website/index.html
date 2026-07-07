@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineSearch – Movie Explorer</title>
+
+  <!-- Google Fonts: cinematic pairing -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ───────────────────────────── HEADER ───────────────────────────── -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-clapperboard"></i></span>
+      <span class="logo-text">Cine<em>Search</em></span>
+    </div>
+
+    <!-- Watchlist toggle button in header -->
+    <button class="btn-watchlist-open" id="openWatchlist" title="Open Watchlist">
+      <i class="fa-solid fa-bookmark"></i>
+      <span class="badge" id="wlBadge">0</span>
+    </button>
+  </header>
+
+  <!-- ───────────────────────────── HERO ──────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg"></div><!-- animated gradient overlay -->
+    <div class="hero-content">
+      <h1 class="hero-title">Discover Your Next<br><span>Favourite Film</span></h1>
+      <p class="hero-sub">Search millions of movies. Find trailers, ratings &amp; where to stream.</p>
+
+      <!-- Search bar -->
+      <div class="search-bar" id="searchBar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="e.g. Inception, The Dark Knight…"
+          autocomplete="off"
+          aria-label="Search movies"
+        />
+        <button class="btn-search" id="searchBtn">Search</button>
+      </div>
+
+      <!-- Error message area -->
+      <p class="error-msg" id="errorMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────── RESULTS SECTION ──────────────────────── -->
+  <main class="results-section" id="resultsSection">
+    <div class="results-header" id="resultsHeader" style="display:none">
+      <h2 id="resultsTitle">Results</h2>
+      <span id="resultsCount" class="results-count"></span>
+    </div>
+
+    <!-- Loading spinner -->
+    <div class="loader" id="loader" aria-label="Loading…">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- ──────────────────────── MOVIE MODAL ─────────────────────────── -->
+  <!--
+    Modal overlay: shown when user clicks a movie card.
+    Contains full details: poster, plot, genre, rating, action buttons.
+  -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="modal-inner">
+        <!-- Left: poster -->
+        <div class="modal-poster-wrap">
+          <img id="modalPoster" src="" alt="" class="modal-poster"/>
+          <div class="modal-rating-badge" id="modalRatingBadge"></div>
+        </div>
+
+        <!-- Right: details -->
+        <div class="modal-details">
+          <p class="modal-year" id="modalYear"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-tags" id="modalTags"></div>
+          <p class="modal-plot" id="modalPlot"></p>
+
+          <div class="modal-meta" id="modalMeta"></div>
+
+          <!-- Action buttons -->
+          <div class="modal-actions">
+            <button class="btn btn-trailer" id="btnTrailer">
+              <i class="fa-brands fa-youtube"></i> Watch Trailer
+            </button>
+            <button class="btn btn-stream" id="btnStream">
+              <i class="fa-solid fa-play"></i> Where to Watch
+            </button>
+            <button class="btn btn-wl" id="btnWatchlist">
+              <i class="fa-solid fa-bookmark"></i> Add to Watchlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────── WATCHLIST PANEL ──────────────────────── -->
+  <!--
+    Slide-in side panel showing saved watchlist items (stored in localStorage).
+  -->
+  <aside class="watchlist-panel" id="watchlistPanel" aria-label="Watchlist">
+    <div class="wl-header">
+      <h3><i class="fa-solid fa-bookmark"></i> My Watchlist</h3>
+      <button class="wl-close" id="closeWatchlist" aria-label="Close watchlist"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="wl-body" id="wlBody">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Backdrop for watchlist panel -->
+  <div class="wl-backdrop" id="wlBackdrop"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
